@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="de" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#C62929">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link href="output.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; will-change: opacity, transform; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .card-hover { transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease; }
+    @media (hover: hover) {
+      .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 60px rgba(0,0,0,0.15); }
+    }
+    .dk-pattern { background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(198,41,41,0.02) 35px, rgba(198,41,41,0.02) 70px); }
+    .float-wave { animation: wave 4s ease-in-out infinite; }
+    @keyframes wave { 0%,100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-8px) scaleX(1.02); } }
+    .line-reveal { width: 0; transition: width 1.2s ease; }
+    .line-reveal.visible { width: 80px; }
+    .danish-flag { width: 60px; height: 40px; background: #C62929; position: relative; border-radius: 4px; }
+    .danish-flag::before { content: ''; position: absolute; width: 20px; height: 100%; background: white; left: 20px; }
+    .option-active { border-color: #C62929 !important; background: linear-gradient(135deg, #fff 0%, #fef2f2 100%) !important; }
+    .tilt { transform: rotate(-2deg); }
+    .instagram-filter { filter: contrast(1.1) saturate(1.2) brightness(1.05); }
+    .slider-image { transition: opacity 2.8s cubic-bezier(0.22, 1, 0.36, 1), transform 3.2s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; transform: scale(1.02); }
+    /* Google Maps Styling */
+    #map { height: 350px; max-height: 60vh; width: 100%; border-radius: 28px; border: 2px solid #C62929; overflow: hidden; position: relative; }
+    #map iframe { width: 100%; height: 100%; border: none; }
+    #mapPoints { position: absolute; bottom: 18px; left: 18px; right: 18px; display: flex; flex-wrap: wrap; gap: 10px; z-index: 20; }
+    #mapPoints button { background: rgba(255,255,255,0.95); border: 1px solid rgba(198,41,41,0.18); border-radius: 999px; padding: 8px 14px; color: #2D2926; font-weight: 600; cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+    #mapPoints button:hover { background: #fff5f5; transform: translateY(-1px); }
+    #mapPoints button.active { background: #C62929; color: #fff; border-color: rgba(198,41,41,0.35); }
+    #mapDetailNote { text-align: center; }
+    #mapDetailNote a, .map-info-link { display: inline-flex; align-items: center; justify-content: center; margin: 10px auto 0; padding: 12px 18px; border-radius: 999px; background: #C62929; color: #fff !important; font-weight: 700; text-decoration: none; box-shadow: 0 10px 24px rgba(198,41,41,0.22); transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease; }
+    #mapDetailNote a:hover, .map-info-link:hover { transform: translateY(-1px); opacity: 0.95; box-shadow: 0 14px 28px rgba(198,41,41,0.28); }
+  </style>
+  <style>body { box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom); }</style>
+ </head>
+ <body class="h-full overflow-auto" style="background:#FAFAF8; touch-action: manipulation;">
+  <div id="app" class="w-full min-h-full dk-pattern" style="font-family:'DM Sans',sans-serif; color:#2D2926; padding-bottom: env(safe-area-inset-bottom);">
+   <!-- Hero -->
+  <section class="relative w-full flex flex-col items-center justify-center text-center px-4 sm:px-6" style="min-height:85vh; background: linear-gradient(175deg, #C62929 0%, #A01E1E 40%, #7A1616 100%);">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-10 left-10 text-white/10">
+      <i data-lucide="anchor" style="width:88px;height:88px;"></i>
+     </div>
+     <div class="absolute bottom-20 right-16 text-white/10">
+      <i data-lucide="crown" style="width:72px;height:72px;"></i>
+     </div>
+     <svg class="absolute bottom-0 left-0 w-full" viewbox="0 0 1440 120" fill="none"><path d="M0,80 C360,120 720,40 1440,80 L1440,120 L0,120Z" fill="#FAFAF8" />
+     </svg>
+    </div>
+    <div class="relative z-10 fade-in">
+     <div class="float-wave mb-8 inline-block">
+      <svg class="w-32 h-20" viewbox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+       <!-- Dänemark Flagge (Dannebrog) --> <rect width="60" height="40" fill="#C62929" /> <rect x="20" y="0" width="6" height="40" fill="white" /> <rect x="0" y="17" width="60" height="6" fill="white" />
+      </svg>
+     </div>
+     <h1 id="mainTitle" class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight" style="font-family:'Playfair Display',serif;">Unser Kopenhagen-Wochenende</h1>
+     <div class="line-reveal h-0.5 bg-white/40 mx-auto mb-6"></div>
+     <p id="introText" class="text-lg md:text-xl text-white/85 max-w-xl mx-auto leading-relaxed" style="font-weight:300;">Ich schenke dir ein Wochenende voller Magie — bunte Häuser am Wasser, der Duft von frischem Gebäck und Zeit, die nur uns gehört.</p>
+     <div class="mt-10 animate-bounce">
+      <i data-lucide="chevron-down" class="text-white/50" style="width:32px;height:32px;"></i>
+     </div>
+    </div>
+   </section><!-- Options -->
+  <section class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+    <h2 class="fade-in text-center text-2xl md:text-3xl font-bold mb-3" style="font-family:'Playfair Display',serif; color:#C62929;">Zwei Wege, ein Abenteuer</h2>
+    <p class="fade-in text-center text-base mb-14" style="color:#6B6560;">Wähle, wie unser Wochenende aussehen soll.</p>
+    <div class="grid md:grid-cols-2 gap-8">
+     <!-- Option 1 -->
+     <div id="card1" class="fade-in card-hover rounded-2xl border-2 border-transparent p-8 cursor-pointer" style="background:#fff; box-shadow:0 8px 30px rgba(0,0,0,0.06);" onclick="selectOption(1)">
+      <div class="flex items-center gap-3 mb-6">
+       <i data-lucide="users" class="w-8 h-8" style="color:#C62929;"></i>
+       <h3 class="text-xl font-bold" style="font-family:'Playfair Display',serif;">Paarurlaub</h3>
+      </div>
+      <p class="text-sm mb-6" style="color:#6B6560; line-height:1.8;">Romantik pur — nur wir zwei, Hand in Hand durch die schönste Stadt Skandinaviens.</p>
+      <ul class="space-y-3">
+       <li class="flex items-center gap-3 text-sm"><i data-lucide="home" class="w-5 h-5" style="color:#C62929;"></i> Spaziergang durch Nyhavn</li>
+       <li class="flex items-center gap-3 text-sm"><i data-lucide="utensils" class="w-5 h-5" style="color:#C62929;"></i> Smørrebrød & dänische Küche</li>
+       <li class="flex items-center gap-3 text-sm"><i data-lucide="coffee" class="w-5 h-5" style="color:#C62929;"></i> Hygge in Cafés erleben</li>
+      </ul>
+      <!-- Slider für Paarurlaub -->
+      <div class="mt-6 relative overflow-hidden rounded-xl h-48 border border-gray-200">
+       <img id="slider1" src="images/nyhavn_official.jpg" alt="Romantische Eindrücke" class="w-full h-full object-cover instagram-filter slider-image" onerror="this.src='https://via.placeholder.com/500x300/cccccc/666666?text=Bild+nicht+verfügbar'">
+       <button onclick="prevSlide(1)" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 rounded-full p-1 shadow"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+       <button onclick="nextSlide(1)" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 rounded-full p-1 shadow"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+      </div>
+      <div id="badge1" class="mt-6 hidden">
+       <span class="inline-flex items-center gap-1 text-xs font-medium px-3 py-1 rounded-full" style="background:#C62929; color:#fff;"> <i data-lucide="heart" style="width:12px;height:12px;"></i> Ausgewählt </span>
+      </div>
+     </div><!-- Option 2 -->
+     <div id="card2" class="fade-in card-hover rounded-2xl border-2 border-transparent p-8 cursor-pointer" style="background:#fff; box-shadow:0 8px 30px rgba(0,0,0,0.06);" onclick="selectOption(2)">
+      <div class="flex items-center gap-3 mb-6">
+       <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#C62929" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+         <path d="M7 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+         <path d="M17 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+         <path d="M12 16c-2.5 0-4 1.5-4 3v1h8v-1c0-1.5-1.5-3-4-3z" />
+         <path d="M4 18v-1a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1" />
+       </svg>
+       <h3 class="text-xl font-bold" style="font-family:'Playfair Display',serif;">Familienurlaub</h3>
+      </div>
+      <p class="text-sm mb-6" style="color:#6B6560; line-height:1.8;">Abenteuer für die ganze Familie — Lachen, Staunen und gemeinsame Erinnerungen.</p>
+      <ul class="space-y-3">
+       <li class="flex items-center gap-3 text-sm"><i data-lucide="zap" class="w-5 h-5" style="color:#C62929;"></i> Tivoli Gardens erleben</li>
+       <li class="flex items-center gap-3 text-sm"><i data-lucide="ice-cream" class="w-5 h-5" style="color:#C62929;"></i> Street Food & Eis genießen</li>
+       <li class="flex items-center gap-3 text-sm"><i data-lucide="sparkles" class="w-5 h-5" style="color:#C62929;"></i> Meerjungfrau & Hafen erkunden</li>
+      </ul>
+      <!-- Slider für Familienurlaub -->
+      <div class="mt-6 relative overflow-hidden rounded-xl h-48 border border-gray-200">
+       <img id="slider2" src="images/tivoli_official.jpg" alt="Familiäre Eindrücke" class="w-full h-full object-cover instagram-filter slider-image" onerror="this.src='https://via.placeholder.com/500x300/cccccc/666666?text=Bild+nicht+verfügbar'">
+       <button onclick="prevSlide(2)" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/80 rounded-full p-1 shadow"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+       <button onclick="nextSlide(2)" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/80 rounded-full p-1 shadow"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+      </div>
+      <div id="badge2" class="mt-6 hidden">
+       <span class="inline-flex items-center gap-1 text-xs font-medium px-3 py-1 rounded-full" style="background:#C62929; color:#fff;"> <i data-lucide="heart" style="width:12px;height:12px;"></i> Ausgewählt </span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Map Section -->
+  <section class="w-full py-16 sm:py-20 fade-in" style="background: linear-gradient(180deg, #FAFAF8 0%, #f5f3f0 100%);">
+    <div class="max-w-4xl mx-auto px-6">
+     <h2 class="text-center text-2xl md:text-3xl font-bold mb-2" style="font-family:'Playfair Display',serif; color:#C62929;">Kopenhagen erkunden</h2>
+     <p class="text-center text-base mb-12" style="color:#6B6560;">Interaktive Karte der schönsten Orte</p>
+     <div class="grid lg:grid-cols-[1.6fr_0.95fr] gap-8 items-start">
+      <div id="map" class="shadow-2xl rounded-[28px] overflow-hidden">
+       <div id="mapPoints"></div>
+       <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=55.6761,12.5683&z=13&output=embed"></iframe>
+      </div>
+      <aside id="mapDetail" class="rounded-[28px] bg-white border border-[#F1D3D2] p-6 shadow-lg">
+       <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+         <p class="text-xs uppercase tracking-[0.3em] font-semibold" style="color:#C62929;">Kopenhagen Guide</p>
+         <h3 id="mapDetailTitle" class="text-2xl font-bold mt-2" style="font-family:'Playfair Display',serif; color:#2D2926;">Nyhavn entdecken</h3>
+        </div>
+        <span class="inline-flex items-center rounded-full bg-[#FCE6E6] px-3 py-1 text-xs font-semibold" style="color:#C62929;">Ausgewählte Sehenswürdigkeit</span>
+       </div>
+       <div class="overflow-hidden rounded-[24px] mb-6">
+        <img id="mapDetailImage" src="images/tivoli_official.jpg" alt="Tivoli Gardens" class="w-full h-72 object-cover" />
+       </div>
+       <p id="mapDetailDescription" class="text-sm leading-7 text-[#5A534D] mb-6">Nyhavn ist der Inbegriff von Kopenhagen: bunte Häuser, gemütliche Boote und ein Spaziergang, der sofort Urlaubsgefühle weckt.</p>
+       <div class="pt-2">
+        <p id="mapDetailNote" class="text-sm leading-6 text-[#5A534D]"></p>
+       </div>
+      </aside>
+     </div>
+     <p class="text-center text-sm mt-8" style="color:#A09A94;">Klick auf die Marker, um den integrierten Ortspanel zu wechseln.</p>
+    </div>
+   </section><!-- Hotels Section -->
+  <section class="w-full py-16 sm:py-20 fade-in">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+     <h2 class="text-center text-2xl md:text-3xl font-bold mb-2" style="font-family:'Playfair Display',serif; color:#C62929;">Wo wir übernachten</h2>
+     <p class="text-center text-base mb-12" style="color:#6B6560;">Hotelideen für unser Wochenende im August</p>
+    <div>
+      <!-- Hotel Empfehlung -->
+      <div class="block rounded-[28px] overflow-hidden transition-all hover:-translate-y-1" style="background:#fff; border:1px solid #F1D3D2; box-shadow:0 10px 30px rgba(0,0,0,0.06);">
+       <div class="h-20 flex items-center gap-3 pl-8 pr-5 border-b" style="background:linear-gradient(90deg, #FDF8F6 0%, #F7EFEA 100%); border-color:#F1D3D2;">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-full" style="background:#fff; border:1px solid rgba(198,41,41,0.14); box-shadow:0 8px 18px rgba(45,41,38,0.08);">
+         <i data-lucide="building-2" class="w-5 h-5" style="color:#C62929;"></i>
+        </span>
+        <div class="leading-tight">
+         <p class="text-[11px] font-semibold uppercase tracking-[0.28em]" style="color:#A01E1E;">Übernachtung</p>
+         <p class="text-sm" style="color:#6B6560;">Kopenhagen · noch offen</p>
+        </div>
+       </div>
+       <div class="p-6 text-center">
+        <h3 class="text-xl font-bold mb-2" style="font-family:'Playfair Display',serif; color:#C62929;">Hotel steht noch nicht fest</h3>
+        <p class="text-sm mb-5" style="color:#6B6560;">Wir suchen noch die passende Unterkunft für ein entspanntes Wochenende im August – schön gelegen, gemütlich und ideal für Kopenhagen.</p>
+        <div class="flex items-center justify-center gap-4 rounded-xl px-4 py-3 mb-5" style="background:#FFF5F5; color:#A01E1E;">
+         <span class="text-xs font-semibold tracking-[0.18em]">zentral</span>
+         <div class="w-1.5 h-1.5 rounded-full" style="background:#C62929;"></div>
+         <span class="text-xs font-semibold tracking-[0.18em]">gemütlich</span>
+         <div class="w-1.5 h-1.5 rounded-full" style="background:#C62929;"></div>
+         <span class="text-xs font-semibold tracking-[0.18em]">flexibel</span>
+        </div>
+        <a href="https://www.booking.com/searchresults.de.html?ss=Kopenhagen%2C%20D%C3%A4nemark" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full rounded-lg px-4 py-3 text-sm font-medium text-white transition hover:opacity-90" style="background:#C62929;">Hotels auf Booking.com ansehen →</a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Flight Info -->
+  <section class="w-full fade-in">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+     <h2 class="text-center text-2xl md:text-3xl font-bold mb-2" style="font-family:'Playfair Display',serif; color:#C62929;">So kommen wir hin</h2>
+     <p class="text-center text-base mb-12" style="color:#6B6560;">Flüge für unser Wochenende im August</p>
+     <a href="https://www.skyscanner.de/transport/flights/fra/cph/240219/" target="_blank" rel="noopener noreferrer" class="block rounded-[28px] overflow-hidden cursor-pointer transition-all hover:-translate-y-1" style="background:#fff; border:1px solid #F1D3D2; box-shadow:0 10px 30px rgba(0,0,0,0.06);">
+      <div class="h-20 flex items-center gap-3 pl-8 pr-5 border-b" style="background:linear-gradient(90deg, #FDF8F6 0%, #F7EFEA 100%); border-color:#F1D3D2;">
+       <span class="inline-flex items-center justify-center w-11 h-11 rounded-full" style="background:#fff; border:1px solid rgba(198,41,41,0.14); box-shadow:0 8px 18px rgba(45,41,38,0.08);">
+        <i data-lucide="plane-takeoff" class="w-5 h-5" style="color:#C62929;"></i>
+       </span>
+       <div class="leading-tight">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.28em]" style="color:#A01E1E;">Anreise</p>
+        <p class="text-sm" style="color:#6B6560;">Frankfurt · Kopenhagen</p>
+       </div>
+      </div>
+      <div class="p-6 text-center">
+       <h3 class="text-xl font-bold mb-2" style="font-family:'Playfair Display',serif; color:#C62929;">Direktflug nach Kopenhagen</h3>
+       <p class="text-sm mb-5" style="color:#6B6560;">In nur etwa 1:45 Stunden sind wir für unser Wochenende im August in Dänemark – unkompliziert, schnell und ganz entspannt.</p>
+       <div class="flex items-center justify-center gap-4 rounded-xl px-4 py-3 mb-5" style="background:#FFF5F5; color:#A01E1E;">
+        <span class="text-xs font-semibold tracking-[0.25em]">FRA</span>
+        <div class="flex items-center gap-2">
+         <div class="w-12 h-px" style="background:rgba(198,41,41,0.25);"></div>
+         <i data-lucide="plane" style="width:16px;height:16px; color:#C62929;"></i>
+         <div class="w-12 h-px" style="background:rgba(198,41,41,0.25);"></div>
+        </div>
+        <span class="text-xs font-semibold tracking-[0.25em]">CPH</span>
+       </div>
+       <span class="inline-flex items-center justify-center w-full rounded-lg px-4 py-3 text-sm font-medium text-white transition hover:opacity-90" style="background:#C62929;">Flüge auf Skyscanner ansehen →</span>
+      </div>
+     </a>
+    </div>
+   </section><!-- Finale -->
+  <section class="w-full text-center px-4 sm:px-6 py-16 sm:py-20 fade-in">
+    <div class="float-wave inline-block mb-6">
+     <svg class="w-16 h-16" viewbox="0 0 24 24" fill="#C62929">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+     </svg>
+    </div>
+    <h2 class="text-3xl md:text-5xl font-bold mb-6" style="font-family:'Playfair Display',serif; color:#C62929;">Du entscheidest.</h2>
+    <p id="finaleText" class="text-lg max-w-lg mx-auto mb-4" style="color:#6B6560; line-height:1.8; font-weight:300;">Egal wie — Hauptsache mit dir. Dieses Wochenende gehört uns.</p>
+    <p class="text-sm" style="color:#A09A94;">Sag mir einfach, was dein Herz sagt. 💌</p>
+   </section>
+  <footer class="w-full text-center py-8 text-xs" style="color:#C9C3BC; padding-bottom: env(safe-area-inset-bottom);">
+    Mit Liebe gemacht ♡
+   </footer>
+  </div>
+  <script>
+  const defaultConfig = {
+    main_title: "Unser Kopenhagen-Wochenende",
+    intro_text: "Ich schenke dir ein Wochenende voller Magie — bunte Häuser am Wasser, der Duft von frischem Gebäck und Zeit, die nur uns gehört.",
+    finale_text: "Egal wie — Hauptsache mit dir. Dieses Wochenende gehört uns.",
+    background_color: "#FAFAF8",
+    primary_color: "#C62929",
+    text_color: "#2D2926",
+    surface_color: "#FFFFFF",
+    accent_color: "#2D2926",
+    font_family: "Playfair Display",
+    font_size: 16
+  };
+
+  function applyConfig(config) {
+    document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+    document.getElementById('introText').textContent = config.intro_text || defaultConfig.intro_text;
+    document.getElementById('finaleText').textContent = config.finale_text || defaultConfig.finale_text;
+
+    const bg = config.background_color || defaultConfig.background_color;
+    const primary = config.primary_color || defaultConfig.primary_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const font = config.font_family || defaultConfig.font_family;
+    const size = config.font_size || defaultConfig.font_size;
+
+    document.body.style.background = bg;
+    document.querySelectorAll('[style*="font-family:\'Playfair Display\'"]').forEach(el => {
+      el.style.fontFamily = `${font}, Playfair Display, serif`;
+    });
+    document.getElementById('mainTitle').style.fontFamily = `${font}, serif`;
+    document.body.style.fontSize = size + 'px';
+    document.getElementById('app').style.color = text;
+  }
+
+  function selectOption(n) {
+    document.getElementById('card1').classList.toggle('option-active', n === 1);
+    document.getElementById('card2').classList.toggle('option-active', n === 2);
+    document.getElementById('badge1').classList.toggle('hidden', n !== 1);
+    document.getElementById('badge2').classList.toggle('hidden', n !== 2);
+    // Setze Urlaubstyp und aktualisiere Karte
+    currentVacationType = n;
+    // Finde aktuell ausgewählten Sight und aktualisiere Bild
+    const activeButton = document.querySelector('#mapPoints button.active');
+    if (activeButton) {
+      const index = Array.from(activeButton.parentNode.children).indexOf(activeButton);
+      selectSight(index);
+    }
+    lucide.createIcons();
+  }
+
+  // Slider Arrays - Offizielle VisitCopenhagen Bilder
+  const sliderImages = {
+    1: [
+      'images/nyhavn_official.jpg',
+      'https://files.guidedanmark.org/files/382/171919_Amalienborg_sunset_Martin_Heiberg.jpg',
+      'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/Rosenborg-Castle-kings-garden-copenhagen_0.jpg.webp?h=DTAymvPz&v=720x480',
+      'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/GDK_Rundetrn_Daniel_Rasmussen.jpg.webp?h=mqfrOXJR&v=625x305',
+      'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-02/Aamanns_smørrebrød_Photo_%20Columbus%20Leth_Copenhagen%20Media%20Center.jpg.webp?h=98LSrFYT&v=734x507'
+    ],
+    2: [
+      'images/tivoli_official.jpg',
+      'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/GDK_Stroeget_Copenhagen.jpg.webp?h=MpWomvyA&v=512x288',
+      'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/Business%20Events%20Copenhagen_48449.jpg.webp?h=35qa3vEB&v=677x598',
+      'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/Rosenborg-Castle-kings-garden-copenhagen_0.jpg.webp?h=DTAymvPz&v=720x480',
+      'images/nyhavn_official.jpg'
+    ]
+  };
+
+  // Variable für aktuellen Urlaubstyp (1 = Paarurlaub, 2 = Familienurlaub)
+  let currentVacationType = 1;
+
+  // Slider Funktionen
+  let slideIndices = {1: 0, 2: 0};
+
+  function nextSlide(sliderId) {
+    const images = sliderImages[sliderId];
+    slideIndices[sliderId] = (slideIndices[sliderId] + 1) % images.length;
+    updateSlide(sliderId);
+  }
+
+  function prevSlide(sliderId) {
+    const images = sliderImages[sliderId];
+    slideIndices[sliderId] = (slideIndices[sliderId] - 1 + images.length) % images.length;
+    updateSlide(sliderId);
+  }
+
+  function updateSlide(sliderId) {
+    const img = document.getElementById('slider' + sliderId);
+    const images = sliderImages[sliderId];
+
+    img.style.opacity = '0.28';
+    img.style.transform = 'translateX(-36px) scale(1.06)';
+
+    setTimeout(() => {
+      img.style.transition = 'none';
+      img.src = images[slideIndices[sliderId]];
+      img.style.opacity = '0.3';
+      img.style.transform = 'translateX(36px) scale(1.08)';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          img.style.transition = '';
+          img.style.opacity = '1';
+          img.style.transform = 'translateX(0) scale(1.01)';
+        });
+      });
+    }, 1200);
+  }
+
+  // Auto-Play für Slider - alle 7 Sekunden
+  setInterval(() => nextSlide(1), 7000);
+  setInterval(() => nextSlide(2), 7000);
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in, .line-reveal').forEach(el => observer.observe(el));
+
+  // Initialisiere die Google Maps Karte und die Standortauswahl
+  document.addEventListener('DOMContentLoaded', function() {
+    const mapFrame = document.getElementById('mapFrame');
+    const mapPoints = document.getElementById('mapPoints');
+
+    const sights = [
+      { lat: 55.6736, lng: 12.5683, name: 'Tivoli', description: 'Der legendäre Vergnügungspark Tivoli begeistert seit 1843 mit Fahrgeschäften, Konzerten und magischer Atmosphäre mitten in Kopenhagen. Besonders abends, wenn tausende Lichter Tivoli in ein Märchenland verwandeln.', romanticImage: 'images/tivoli_official.jpg', familyImage: 'images/tivoli_official.jpg', note: '<a href="https://www.visitdenmark.de/daenemark/regionen/seeland/kopenhagen-tivoli" target="_blank">Ansehen</a>' },
+      { lat: 55.6797, lng: 12.5915, name: 'Nyhavn', description: 'Nyhavn ist das bunte Herz Kopenhagens: Historische Giebelhäuser, Segelboote und zahlreiche Cafés laden zum Flanieren und Genießen direkt am Wasser ein.', romanticImage: 'images/nyhavn_official.jpg', familyImage: 'images/nyhavn_official.jpg', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/nyhavn-gdk474735" target="_blank">Ansehen</a>' },
+      { lat: 55.6759, lng: 12.5788, name: 'Amalienborg', description: 'Das Schloss Amalienborg ist die Residenz der dänischen Königsfamilie. Die tägliche Wachablösung ist ein Highlight für Besucher.', romanticImage: 'https://files.guidedanmark.org/files/382/171919_Amalienborg_sunset_Martin_Heiberg.jpg', familyImage: 'https://files.guidedanmark.org/files/382/171919_Amalienborg_sunset_Martin_Heiberg.jpg', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/schloss-amalienborg-gdk492887" target="_blank">Ansehen</a>' },
+      { lat: 55.6761, lng: 12.5683, name: 'Strøget', description: 'Strøget ist eine der längsten Fußgängerzonen Europas und bietet Shopping, Straßenkünstler und dänisches Stadtleben pur.', romanticImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/GDK_Stroeget_Copenhagen.jpg.webp?h=MpWomvyA&v=512x288', familyImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/GDK_Stroeget_Copenhagen.jpg.webp?h=MpWomvyA&v=512x288', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/fussgaengerzone-stroget-in-aarhus-gdk603415" target="_blank">Ansehen</a>' },
+      { lat: 55.6736, lng: 12.5892, name: 'Kanal-Tour', description: 'Mit einer Kanal-Tour Kopenhagen vom Wasser aus entdecken: Vorbei an berühmten Sehenswürdigkeiten und durch idyllische Kanäle.', romanticImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/Business%20Events%20Copenhagen_48449.jpg.webp?h=35qa3vEB&v=677x598', familyImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/Business%20Events%20Copenhagen_48449.jpg.webp?h=35qa3vEB&v=677x598', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/canal-tours-grand-tour-of-copenhagen-gdk410731" target="_blank">Ansehen</a>' },
+      { lat: 55.6879, lng: 12.5795, name: 'Runde Turm', description: 'Der Runde Turm (Rundetårn) ist ein architektonisches Highlight mit spiralförmigem Aufgang und tollem Ausblick über Kopenhagen.', romanticImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/GDK_Rundetrn_Daniel_Rasmussen.jpg.webp?h=mqfrOXJR&v=625x305', familyImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/GDK_Rundetrn_Daniel_Rasmussen.jpg.webp?h=mqfrOXJR&v=625x305', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/der-rundetaarn-gdk410741" target="_blank">Ansehen</a>' },
+      { lat: 55.6813, lng: 12.5763, name: 'Smørrebrød', description: 'Smørrebrød ist das berühmte dänische Butterbrot – besonders lecker im Traditionsrestaurant Schønnemann.', romanticImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-02/Aamanns_smørrebrød_Photo_%20Columbus%20Leth_Copenhagen%20Media%20Center.jpg.webp?h=98LSrFYT&v=734x507', familyImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-02/Aamanns_smørrebrød_Photo_%20Columbus%20Leth_Copenhagen%20Media%20Center.jpg.webp?h=98LSrFYT&v=734x507', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/restaurant-schonnemann-gdk412669" target="_blank">Ansehen</a>' },
+      { lat: 55.6738, lng: 12.5940, name: 'Christiania', description: 'Christiania ist das alternative, kreative Viertel Kopenhagens mit bunter Kunst, Musik und entspannter Atmosphäre.', romanticImage: 'images/christianshavn_official.jpg', familyImage: 'images/christianshavn_official.jpg', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/christiania-gdk957761" target="_blank">Ansehen</a>' },
+      { lat: 55.6849, lng: 12.5795, name: 'Rosenborg Schloss', description: 'Das prachtvolle Schloss Rosenborg beherbergt die dänischen Kronjuwelen und liegt in einem wunderschönen Park.', romanticImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/Rosenborg-Castle-kings-garden-copenhagen_0.jpg.webp?h=DTAymvPz&v=720x480', familyImage: 'https://www.visitdenmark.com/files/visitdenmark.com/styles/four_three_xl_webp/public/2019-03/Rosenborg-Castle-kings-garden-copenhagen_0.jpg.webp?h=DTAymvPz&v=720x480', note: '<a href="https://www.visitdenmark.de/daenemark/reiseplanung/schloss-rosenborg-gdk410582" target="_blank">Ansehen</a>' }
+    ].filter(s => !s.description.includes('Fahrradtour') && s.romanticImage && s.familyImage);
+
+    const buttons = [];
+    sights.forEach((sight, index) => {
+      const button = document.createElement('button');
+      button.textContent = sight.name;
+      button.addEventListener('click', () => selectSight(index));
+      mapPoints.appendChild(button);
+      buttons.push(button);
+    });
+
+    function selectSight(index) {
+      const sight = sights[index];
+      mapFrame.src = `https://www.google.com/maps?q=${sight.lat},${sight.lng}&z=15&output=embed`;
+      document.getElementById('mapDetailTitle').textContent = sight.name;
+      const image = document.getElementById('mapDetailImage');
+      // Wähle Bild basierend auf Urlaubstyp
+      const imageSrc = currentVacationType === 1 ? sight.romanticImage : sight.familyImage;
+      image.src = imageSrc;
+      image.alt = sight.name;
+      document.getElementById('mapDetailDescription').textContent = sight.description;
+      document.getElementById('mapDetailNote').innerHTML = sight.note.replace('Mehr Infos: ', '');
+      buttons.forEach((btn, btnIndex) => btn.classList.toggle('active', btnIndex === index));
+    }
+
+    selectSight(0);
+  });
+
+  lucide.createIcons();
+</script>
+</body>
+</html>
